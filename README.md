@@ -11,7 +11,13 @@ Bring [Octopus](https://octopus-review.ai) AI code review into your editor. This
 |---|---|
 | `octopus_status` | Verify the connection and show which Octopus org your token belongs to. |
 | `octopus_review_changes` | Review your working changes. Pass a `diff`, or a `repoPath` and it runs `git diff` for you. Returns findings + a summary. |
+| `octopus_review_pr` | Trigger a full server-side review of an open pull/merge request; Octopus posts findings as comments on the PR. Pass a PR number or URL. |
 | `octopus_ask` | Ask Octopus about your code or a past review (answers use your indexed repos + review history). |
+
+## Skills & commands
+
+- **`/octopus-review`** — review your working changes, or pass a PR number/URL to review a pull request.
+- **autofix** skill — say "octopus autofix" to scan your open PRs for Octopus review-bot comments, apply the fixes, push, and re-trigger review.
 
 ## Get a token
 

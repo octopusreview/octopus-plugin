@@ -184,6 +184,82 @@ server.registerTool(
   },
 );
 
+// ── octopus_review_pr ───────────────────────────────────────────────────────
+/** Parse a PR argument that is either a bare number or a full PR/MR URL. */
+function parsePrRef(pr: string): { prNumber: number; remoteUrl?: string } {
+  const trimmed = pr.trim();
+  if (/^#?\d+$/.test(trimmed)) return { prNumber: Number(trimmed.replace(/^#/, "")) };
+  // github: /owner/repo/pull/N · bitbucket: /owner/repo/pull-requests/N · gitlab: /owner/repo/-/merge_requests/N
+  const m = /^(https?:\/\/[^/]+\/.+?)\/(?:pull|pull-requests|-\/merge_requests)\/(\d+)/.exec(trimmed);
+  if (m) return { prNumber: Number(m[2]), remoteUrl: m[1] };
+  throw new Error(`Could not read "${pr}" as a PR number or PR URL.`);
+}
+
+/** Read the `origin` remote URL of a local git repo. */
+async function originUrl(cwd: string): Promise<string> {
+  const out = (await execFileAsync("git", ["-C", cwd, "remote", "get-url", "origin"])).stdout.trim();
+  if (!out) throw new Error(`no "origin" remote in ${cwd}`);
+  return out;
+}
+
+server.registerTool(
+  "octopus_review_pr",
+  {
+    title: "Review a pull request with Octopus",
+    description:
+      "Trigger a full Octopus review of an open pull/merge request. Octopus reviews it server-side and posts findings as comments on the PR. This is asynchronous — it returns once the review has started, not with the findings. Pass `pr` as a number (with `repoPath` or `repoId` to locate the repo) or as a full PR URL (GitHub/GitLab/Bitbucket). The repository must already be connected to Octopus.",
+    inputSchema: {
+      pr: z.string().describe('PR/MR number (e.g. "42") or a full PR URL (GitHub/GitLab/Bitbucket).'),
+      repoPath: z
+        .string()
+        .optional()
+        .describe(
+          "Path to the local git repo whose `origin` remote resolves the Octopus repo. Defaults to the current directory. Ignored when `repoId` or a PR URL is given.",
+        ),
+      repoId: z.string().optional().describe("Octopus repository id, to skip remote-based resolution."),
+    },
+  },
+  async ({ pr, repoPath, repoId }): Promise<ToolResult> => {
+    const missing = requireToken();
+    if (missing) return missing;
+
+    let prNumber: number;
+    let remoteUrl: string | undefined;
+    try {
+      ({ prNumber, remoteUrl } = parsePrRef(pr));
+    } catch (e) {
+      return err(e instanceof Error ? e.message : String(e));
+    }
+
+    // Resolve the Octopus repository id (explicit id > PR-URL remote > local origin remote).
+    let id = repoId;
+    if (!id) {
+      try {
+        const url = remoteUrl ?? (await originUrl(repoPath || process.cwd()));
+        const res = await octopus(`/api/cli/repos/by-remote?url=${encodeURIComponent(url)}`);
+        if (!res.ok) return err(await errorFor(res));
+        id = ((await res.json()) as { id?: string }).id;
+      } catch (e) {
+        return err(`Could not resolve the Octopus repo: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+    if (!id) return err("Could not determine the Octopus repository id — pass `repoId` or a `repoPath` inside a connected repo.");
+
+    try {
+      const res = await octopus(`/api/cli/repos/${id}/review`, {
+        method: "POST",
+        body: JSON.stringify({ prNumber }),
+      });
+      if (!res.ok) return err(await errorFor(res));
+      return ok(
+        `🐙 Review started for PR #${prNumber}. Octopus is reviewing it now and will post its findings as comments on the pull request.`,
+      );
+    } catch (e) {
+      return err(`Could not start the review: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  },
+);
+
 // ── octopus_ask ─────────────────────────────────────────────────────────────
 server.registerTool(
   "octopus_ask",
