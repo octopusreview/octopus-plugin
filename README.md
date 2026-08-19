@@ -39,7 +39,7 @@ then set your token when prompted (stored as a sensitive user config value).
 **Any MCP client** — run the server directly:
 
 ```bash
-OCTOPUS_TOKEN=oct_... npx -y @octp/mcp
+OCTOPUS_TOKEN=oct_... npx -y github:octopusreview/octopus-plugin
 ```
 
 ## Config

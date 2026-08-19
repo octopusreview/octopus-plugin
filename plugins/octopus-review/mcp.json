@@ -2,7 +2,7 @@
   "mcpServers": {
     "octopus": {
       "command": "npx",
-      "args": ["-y", "@octp/mcp"],
+      "args": ["-y", "github:octopusreview/octopus-plugin"],
       "env": {
         "OCTOPUS_TOKEN": "${OCTOPUS_TOKEN}"
       }
