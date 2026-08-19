@@ -1,0 +1,24 @@
+{
+  "name": "octopus-review",
+  "displayName": "Octopus Code Review",
+  "version": "0.1.0",
+  "description": "Run Octopus AI code review on your working changes, and ask Octopus about your code and past reviews, without leaving the editor.",
+  "author": {
+    "name": "Octopus",
+    "email": "hello@octopus-review.ai"
+  },
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": ["code-review", "mcp", "security", "octopus"],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "OCTOPUS_TOKEN": {
+        "type": "string",
+        "title": "Octopus API token",
+        "description": "Your Octopus org API token (oct_...). Create one with `npx @octp/cli login` or in your octopus-review.ai settings."
+      }
+    },
+    "required": ["OCTOPUS_TOKEN"]
+  }
+}

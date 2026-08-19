@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "octopus": {
+      "command": "npx",
+      "args": ["-y", "@octp/mcp"],
+      "env": {
+        "OCTOPUS_TOKEN": "${user_config.api_token}"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "octopus-review",
+  "version": "0.1.0",
+  "description": "Run Octopus AI code review on your working changes, and ask Octopus about your code and past reviews.",
+  "author": {
+    "name": "Octopus",
+    "email": "hello@octopus-review.ai"
+  },
+  "license": "MIT",
+  "keywords": ["code-review", "mcp", "security"],
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "Octopus API token",
+      "description": "Your Octopus org API token (oct_...). Create one with `npx @octp/cli login` or in your octopus-review.ai settings.",
+      "sensitive": true
+    }
+  },
+  "mcpServers": "./.mcp.json"
+}

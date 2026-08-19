@@ -1,0 +1,44 @@
+{
+  "name": "@octp/mcp",
+  "version": "0.1.0",
+  "description": "Octopus code review as an MCP server for Cursor, Claude, and other MCP clients.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "octopus-mcp": "build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "code-review",
+    "octopus",
+    "cursor",
+    "claude"
+  ],
+  "author": {
+    "name": "Octopus",
+    "email": "hello@octopus-review.ai"
+  },
+  "homepage": "https://octopus-review.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octopusreview/octopus-plugin.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.19.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

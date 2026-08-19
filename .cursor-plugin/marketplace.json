@@ -1,0 +1,18 @@
+{
+  "name": "octopus",
+  "owner": {
+    "name": "Octopus",
+    "email": "hello@octopus-review.ai"
+  },
+  "metadata": {
+    "description": "AI code review from octopus-review.ai, in your editor.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "octopus-review",
+      "source": "./plugins/octopus-review",
+      "description": "Run Octopus code review on your changes and ask Octopus about your code and past reviews, from the editor."
+    }
+  ]
+}
