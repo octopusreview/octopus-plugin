@@ -10,6 +10,6 @@ Or run `/octopus-review` to review the current working changes.
 
 ## Setup
 
-Add your Octopus org API token (`oct_...`) to the plugin config. Create one with `npx @octp/cli login` or in your octopus-review.ai settings. Then run `octopus_status` to confirm.
+Add your Octopus org API token (`oct_...`) to the plugin config. Create one with `octp login` (install the CLI: `curl -fsSL https://octopus-review.ai/install.sh | bash`) or in your octopus-review.ai settings. Then run `octopus_status` to confirm.
 
 The token is passed to a local process as an environment variable and is never stored in this repo.
