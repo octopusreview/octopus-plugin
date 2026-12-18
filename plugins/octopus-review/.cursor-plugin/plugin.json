@@ -16,7 +16,7 @@
       "OCTOPUS_TOKEN": {
         "type": "string",
         "title": "Octopus API token",
-        "description": "Your Octopus org API token (oct_...). Create one with `npx @octp/cli login` or in your octopus-review.ai settings."
+        "description": "Your Octopus org API token (oct_...). Create one with `octp login` (install the CLI: `curl -fsSL https://octopus-review.ai/install.sh | bash`) or in your octopus-review.ai settings."
       }
     },
     "required": ["OCTOPUS_TOKEN"]

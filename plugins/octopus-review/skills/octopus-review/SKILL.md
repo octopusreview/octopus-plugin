@@ -15,7 +15,7 @@ Octopus (octopus-review.ai) is an AI code reviewer that catches security issues,
 
 ## Setup (first run)
 
-The tools need an Octopus org API token in the plugin config (`OCTOPUS_TOKEN`, an `oct_...` value). If a tool reports the token is missing, tell the user to create one with `npx @octp/cli login` (or from their octopus-review.ai settings) and add it to the plugin's config. Run `octopus_status` to confirm the connection and which organization it points at.
+The tools need an Octopus org API token in the plugin config (`OCTOPUS_TOKEN`, an `oct_...` value). If a tool reports the token is missing, tell the user to create one with `octp login` — installing the Octopus CLI first if needed (`curl -fsSL https://octopus-review.ai/install.sh | bash`) — or from their octopus-review.ai settings and add it to the plugin's config. Run `octopus_status` to confirm the connection and which organization it points at.
 
 ## Reviewing changes
 

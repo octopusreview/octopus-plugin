@@ -21,10 +21,11 @@ Bring [Octopus](https://octopus-review.ai) AI code review into your editor. This
 
 ## Get a token
 
-The tools authenticate with an Octopus **org API token** (`oct_...`):
+The tools authenticate with an Octopus **org API token** (`oct_...`). Install the Octopus CLI and log in:
 
 ```bash
-npx @octp/cli login
+curl -fsSL https://octopus-review.ai/install.sh | bash   # Windows: irm https://octopus-review.ai/install.ps1 | iex
+octp login
 ```
 
 or create one in your [octopus-review.ai](https://octopus-review.ai) settings. Put it in the plugin's config (never in a repo).

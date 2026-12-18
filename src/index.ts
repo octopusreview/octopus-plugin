@@ -5,7 +5,7 @@
  *
  * Config (env):
  *   OCTOPUS_TOKEN     required — an org API token ("oct_..."), created via the
- *                     Octopus CLI (`npx @octp/cli login`) or the dashboard.
+ *                     Octopus CLI (`octp login`) or the dashboard.
  *   OCTOPUS_API_URL   optional — defaults to https://octopus-review.ai.
  *
  * All logging goes to stderr; stdout is reserved for the MCP protocol.
@@ -54,7 +54,7 @@ async function errorFor(res: Response): Promise<string> {
         : res.statusText;
   switch (res.status) {
     case 401:
-      return "Unauthorized — check that OCTOPUS_TOKEN is a valid org API token (oct_...). Create one with `npx @octp/cli login`.";
+      return "Unauthorized — check that OCTOPUS_TOKEN is a valid org API token (oct_...). Create one with `octp login` (Octopus CLI).";
     case 402:
       return `Blocked: ${msg} (add credits or your own provider key in Octopus settings).`;
     case 409:
@@ -69,7 +69,7 @@ async function errorFor(res: Response): Promise<string> {
 function requireToken(): ToolResult | null {
   if (!TOKEN) {
     return err(
-      "OCTOPUS_TOKEN is not set. Add your Octopus org API token (oct_...) to the plugin config. Create one with `npx @octp/cli login` or from octopus-review.ai settings.",
+      "OCTOPUS_TOKEN is not set. Add your Octopus org API token (oct_...) to the plugin config. Create one with `octp login` (install the Octopus CLI: `curl -fsSL https://octopus-review.ai/install.sh | bash`) or from octopus-review.ai settings.",
     );
   }
   return null;
