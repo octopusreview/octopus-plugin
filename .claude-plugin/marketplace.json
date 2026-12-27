@@ -1,7 +1,7 @@
 {
   "name": "octopus-review",
   "owner": {
-    "name": "Octopus",
+    "name": "Mergwell",
     "email": "hello@octopus-review.ai"
   },
   "metadata": {
@@ -12,7 +12,7 @@
     {
       "name": "octopus-review",
       "source": "./plugins/octopus-review",
-      "description": "Run Octopus code review on your changes and ask Octopus about your code and past reviews."
+      "description": "Run Mergwell code review on your changes and ask Mergwell about your code and past reviews."
     }
   ]
 }

@@ -17,7 +17,7 @@ Bring [Mergwell](https://octopus-review.ai) AI code review into your editor. Thi
 ## Skills & commands
 
 - **`/octopus-review`** — review your working changes, or pass a PR number/URL to review a pull request.
-- **autofix** skill — say "octopus autofix" to scan your open PRs for Mergwell review-bot comments, apply the fixes, push, and re-trigger review.
+- **autofix** skill — say "mergwell autofix" to scan your open PRs for Mergwell review-bot comments, apply the fixes, push, and re-trigger review.
 
 ## Get a token
 
@@ -31,7 +31,7 @@ or create one in your [octopus-review.ai](https://octopus-review.ai) settings. P
 
 ## Install
 
-**Cursor** — install "Octopus Code Review" from the marketplace, then set your `OCTOPUS_TOKEN` in the plugin config.
+**Cursor** — install "Mergwell Code Review" from the marketplace, then set your `OCTOPUS_TOKEN` in the plugin config.
 
 **Claude** — add this marketplace and install the plugin:
 

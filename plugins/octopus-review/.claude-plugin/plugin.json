@@ -1,9 +1,9 @@
 {
   "name": "octopus-review",
   "version": "0.1.0",
-  "description": "Run Octopus AI code review on your working changes, and ask Octopus about your code and past reviews.",
+  "description": "Run Mergwell AI code review on your working changes, and ask Mergwell about your code and past reviews.",
   "author": {
-    "name": "Octopus",
+    "name": "Mergwell",
     "email": "hello@octopus-review.ai"
   },
   "license": "MIT",
@@ -11,8 +11,8 @@
   "userConfig": {
     "api_token": {
       "type": "string",
-      "title": "Octopus API token",
-      "description": "Your Octopus org API token (oct_...). Create one with `npx @octp/cli login` or in your octopus-review.ai settings.",
+      "title": "Mergwell API token",
+      "description": "Your Mergwell org API token (oct_...). Create one with `npx @octp/cli login` or in your octopus-review.ai settings.",
       "sensitive": true
     }
   },

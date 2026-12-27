@@ -56,20 +56,20 @@ async function errorFor(res: Response): Promise<string> {
     case 401:
       return "Unauthorized — check that OCTOPUS_TOKEN is a valid org API token (oct_...). Create one with `npx @octp/cli login`.";
     case 402:
-      return `Blocked: ${msg} (add credits or your own provider key in Octopus settings).`;
+      return `Blocked: ${msg} (add credits or your own provider key in Mergwell settings).`;
     case 409:
       return `${msg || "A review is already running for this pull request."}`;
     case 413:
       return "The diff is too large for a single review (max 512KB). Review a smaller change set.";
     default:
-      return `Octopus API error (${res.status}): ${msg}`;
+      return `Mergwell API error (${res.status}): ${msg}`;
   }
 }
 
 function requireToken(): ToolResult | null {
   if (!TOKEN) {
     return err(
-      "OCTOPUS_TOKEN is not set. Add your Octopus org API token (oct_...) to the plugin config. Create one with `npx @octp/cli login` or from octopus-review.ai settings.",
+      "OCTOPUS_TOKEN is not set. Add your Mergwell org API token (oct_...) to the plugin config. Create one with `npx @octp/cli login` or from octopus-review.ai settings.",
     );
   }
   return null;
@@ -81,9 +81,9 @@ const server = new McpServer({ name: "octopus", version: "0.1.0" });
 server.registerTool(
   "octopus_status",
   {
-    title: "Octopus status",
+    title: "Mergwell status",
     description:
-      "Check the Octopus connection and show which organization the current API token belongs to. Use this to verify setup.",
+      "Check the Mergwell connection and show which organization the current API token belongs to. Use this to verify setup.",
     inputSchema: {},
   },
   async (): Promise<ToolResult> => {
@@ -98,11 +98,11 @@ server.registerTool(
       };
       const o = data.organization;
       return ok(
-        `Connected to Octopus as ${data.user?.email ?? "unknown"}.\n` +
+        `Connected to Mergwell as ${data.user?.email ?? "unknown"}.\n` +
           `Organization: ${o?.name ?? "?"} (${o?.slug ?? "?"}) — ${o?.repoCount ?? 0} repos, ${o?.memberCount ?? 0} members.`,
       );
     } catch (e) {
-      return err(`Could not reach Octopus at ${API_URL}: ${e instanceof Error ? e.message : String(e)}`);
+      return err(`Could not reach Mergwell at ${API_URL}: ${e instanceof Error ? e.message : String(e)}`);
     }
   },
 );
@@ -111,9 +111,9 @@ server.registerTool(
 server.registerTool(
   "octopus_review_changes",
   {
-    title: "Review current changes with Octopus",
+    title: "Review current changes with Mergwell",
     description:
-      "Run an Octopus code review on a unified diff (uncommitted/working changes). Pass `diff` directly, or pass `repoPath` and Octopus will run `git diff` for you. Returns findings and a summary.",
+      "Run a Mergwell code review on a unified diff (uncommitted/working changes). Pass `diff` directly, or pass `repoPath` and Mergwell will run `git diff` for you. Returns findings and a summary.",
     inputSchema: {
       diff: z.string().optional().describe("A unified diff to review. If omitted, repoPath is used to run git diff."),
       repoPath: z
@@ -121,7 +121,7 @@ server.registerTool(
         .optional()
         .describe("Path to a git repo. Used only when `diff` is omitted; runs `git diff HEAD` (falls back to staged)."),
       title: z.string().optional().describe("Optional title/context for the change set."),
-      model: z.string().optional().describe("Optional Octopus model id to review with (defaults to the org's default)."),
+      model: z.string().optional().describe("Optional Mergwell model id to review with (defaults to the org's default)."),
     },
   },
   async ({ diff, repoPath, title, model }): Promise<ToolResult> => {
@@ -205,18 +205,18 @@ async function originUrl(cwd: string): Promise<string> {
 server.registerTool(
   "octopus_review_pr",
   {
-    title: "Review a pull request with Octopus",
+    title: "Review a pull request with Mergwell",
     description:
-      "Trigger a full Octopus review of an open pull/merge request. Octopus reviews it server-side and posts findings as comments on the PR. This is asynchronous — it returns once the review has started, not with the findings. Pass `pr` as a number (with `repoPath` or `repoId` to locate the repo) or as a full PR URL (GitHub/GitLab/Bitbucket). The repository must already be connected to Octopus.",
+      "Trigger a full Mergwell review of an open pull/merge request. Mergwell reviews it server-side and posts findings as comments on the PR. This is asynchronous — it returns once the review has started, not with the findings. Pass `pr` as a number (with `repoPath` or `repoId` to locate the repo) or as a full PR URL (GitHub/GitLab/Bitbucket). The repository must already be connected to Mergwell.",
     inputSchema: {
       pr: z.string().describe('PR/MR number (e.g. "42") or a full PR URL (GitHub/GitLab/Bitbucket).'),
       repoPath: z
         .string()
         .optional()
         .describe(
-          "Path to the local git repo whose `origin` remote resolves the Octopus repo. Defaults to the current directory. Ignored when `repoId` or a PR URL is given.",
+          "Path to the local git repo whose `origin` remote resolves the Mergwell repo. Defaults to the current directory. Ignored when `repoId` or a PR URL is given.",
         ),
-      repoId: z.string().optional().describe("Octopus repository id, to skip remote-based resolution."),
+      repoId: z.string().optional().describe("Mergwell repository id, to skip remote-based resolution."),
     },
   },
   async ({ pr, repoPath, repoId }): Promise<ToolResult> => {
@@ -240,10 +240,10 @@ server.registerTool(
         if (!res.ok) return err(await errorFor(res));
         id = ((await res.json()) as { id?: string }).id;
       } catch (e) {
-        return err(`Could not resolve the Octopus repo: ${e instanceof Error ? e.message : String(e)}`);
+        return err(`Could not resolve the Mergwell repo: ${e instanceof Error ? e.message : String(e)}`);
       }
     }
-    if (!id) return err("Could not determine the Octopus repository id — pass `repoId` or a `repoPath` inside a connected repo.");
+    if (!id) return err("Could not determine the Mergwell repository id — pass `repoId` or a `repoPath` inside a connected repo.");
 
     try {
       const res = await octopus(`/api/cli/repos/${id}/review`, {
@@ -252,7 +252,7 @@ server.registerTool(
       });
       if (!res.ok) return err(await errorFor(res));
       return ok(
-        `🐙 Review started for PR #${prNumber}. Octopus is reviewing it now and will post its findings as comments on the pull request.`,
+        `Review started for PR #${prNumber}. Mergwell is reviewing it now and will post its findings as comments on the pull request.`,
       );
     } catch (e) {
       return err(`Could not start the review: ${e instanceof Error ? e.message : String(e)}`);
@@ -264,13 +264,13 @@ server.registerTool(
 server.registerTool(
   "octopus_ask",
   {
-    title: "Ask Octopus",
+    title: "Ask Mergwell",
     description:
-      "Ask Octopus a question about your code or a past review. Octopus answers with context from your indexed repositories and review history.",
+      "Ask Mergwell a question about your code or a past review. Mergwell answers with context from your indexed repositories and review history.",
     inputSchema: {
       question: z.string().describe("The question to ask."),
       conversationId: z.string().optional().describe("Continue a previous conversation by passing its id."),
-      repoId: z.string().optional().describe("Optional Octopus repository id to scope the answer to."),
+      repoId: z.string().optional().describe("Optional Mergwell repository id to scope the answer to."),
     },
   },
   async ({ question, conversationId, repoId }): Promise<ToolResult> => {
@@ -305,7 +305,7 @@ server.registerTool(
           /* skip non-JSON keepalives */
         }
       }
-      if (!answer.trim()) return err("Octopus returned an empty answer.");
+      if (!answer.trim()) return err("Mergwell returned an empty answer.");
       return ok(`${answer.trim()}${convId ? `\n\n(conversationId: ${convId})` : ""}`);
     } catch (e) {
       return err(`Ask failed: ${e instanceof Error ? e.message : String(e)}`);
@@ -316,7 +316,7 @@ server.registerTool(
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error(`Octopus MCP server running (api: ${API_URL})`);
+  console.error(`Mergwell MCP server running (api: ${API_URL})`);
 }
 
 main().catch((e) => {
