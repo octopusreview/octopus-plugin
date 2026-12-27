@@ -1,27 +1,27 @@
-# Octopus Code Review — editor plugin
+# Mergwell — editor plugin
 
-Bring [Octopus](https://octopus-review.ai) AI code review into your editor. This repo is both:
+Bring [Mergwell](https://octopus-review.ai) AI code review into your editor. This repo is both:
 
-- an **MCP server** (`@octp/mcp`) that exposes Octopus as tools, and
+- an **MCP server** (`@octp/mcp`) that exposes Mergwell as tools, and
 - a **plugin** for the **Cursor** and **Claude** marketplaces that wires the server in.
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
-| `octopus_status` | Verify the connection and show which Octopus org your token belongs to. |
+| `octopus_status` | Verify the connection and show which Mergwell org your token belongs to. |
 | `octopus_review_changes` | Review your working changes. Pass a `diff`, or a `repoPath` and it runs `git diff` for you. Returns findings + a summary. |
-| `octopus_review_pr` | Trigger a full server-side review of an open pull/merge request; Octopus posts findings as comments on the PR. Pass a PR number or URL. |
-| `octopus_ask` | Ask Octopus about your code or a past review (answers use your indexed repos + review history). |
+| `octopus_review_pr` | Trigger a full server-side review of an open pull/merge request; Mergwell posts findings as comments on the PR. Pass a PR number or URL. |
+| `octopus_ask` | Ask Mergwell about your code or a past review (answers use your indexed repos + review history). |
 
 ## Skills & commands
 
 - **`/octopus-review`** — review your working changes, or pass a PR number/URL to review a pull request.
-- **autofix** skill — say "octopus autofix" to scan your open PRs for Octopus review-bot comments, apply the fixes, push, and re-trigger review.
+- **autofix** skill — say "octopus autofix" to scan your open PRs for Mergwell review-bot comments, apply the fixes, push, and re-trigger review.
 
 ## Get a token
 
-The tools authenticate with an Octopus **org API token** (`oct_...`):
+The tools authenticate with a Mergwell **org API token** (`oct_...`):
 
 ```bash
 npx @octp/cli login
@@ -53,7 +53,7 @@ OCTOPUS_TOKEN=oct_... npx -y github:octopusreview/octopus-plugin
 | Variable | Required | Default |
 |---|---|---|
 | `OCTOPUS_TOKEN` | yes | — |
-| `OCTOPUS_API_URL` | no | `https://octopus-review.ai` (set this for self-hosted Octopus) |
+| `OCTOPUS_API_URL` | no | `https://octopus-review.ai` (set this for self-hosted Mergwell) |
 
 ## Develop
 
@@ -63,4 +63,4 @@ npm run build
 OCTOPUS_TOKEN=oct_... node build/index.js   # a stdio MCP server
 ```
 
-MIT licensed. Octopus itself is a separate product; this plugin only calls its public API on your behalf.
+MIT licensed. Mergwell itself is a separate product; this plugin only calls its public API on your behalf.
